@@ -21,7 +21,7 @@ The three apps, their customers and their orders are made up.
 - **The AI can only suggest.** A fix is data, not code, and there are three kinds: map an item code, rename a field, read prices written as text.
 - **Code tests every fix** on the stored orders, without sending anything. A fix that doesn't solve the problem, or breaks an order that works, is sent back to the AI with the reason. After three tries a person takes over.
 - **A person approves each fix**, it is tested again at that moment, and it can be undone. Undoing affects new orders, not ones already sent.
-- **Nothing is done twice.** Each order has one receipt per app, and the app's work and its receipt are saved together.
+- **Nothing is done twice.** Each order has one receipt per app, and the app's work and its receipt are saved together. If the server stops halfway through an order, it is finished the next time the page loads.
 - **It works without AI.** With no key, or when the free limit is used up, fixed rules handle the plain cases, and the screen says so.
 - **Visitors are separate.** Each browser gets its own demo, which is erased after a day.
 

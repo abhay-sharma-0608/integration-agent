@@ -120,6 +120,18 @@ def test_an_app_that_never_answers_can_be_retried_later(who):
     assert s["problems"] == [] and left(s, "CLOCK-WALL") == 5  # it had been reserved the first time
 
 
+@pytest.mark.parametrize("app_did_it", [False, True])
+def test_an_order_interrupted_halfway_is_finished_once(who, app_did_it):
+    demo = the_demo()
+    with connect() as db:
+        number = sync.add_order(db, demo, "CLOCK-WALL")
+        if app_did_it:  # the server stopped after the stock app saved it, before the sync noted that down
+            apps.receive(db, demo, "stock", f"{number}-stock", {"order": number, "code": "CLOCK-WALL", "quantity": 1}, [])
+    assert who.get("/api/state").json()["orders"][0]["jobs"]["stock"]["status"] == "waiting"
+    s = who.post("/api/resume").json()
+    assert {j["status"] for j in s["orders"][0]["jobs"].values()} == {"done"} and left(s, "CLOCK-WALL") == 5 and s["invoices"] == 4
+
+
 def the_demo():
     with connect(write=False) as db:
         return db.execute("SELECT id FROM demos ORDER BY created_at DESC").fetchone()[0]

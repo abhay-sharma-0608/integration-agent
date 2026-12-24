@@ -139,6 +139,17 @@ def new_order(body: NewOrder, request: Request) -> dict:
     return _state(demo)
 
 
+@app.post("/api/resume")
+def resume(request: Request) -> dict:
+    """Finish orders that were interrupted, for example because the server stopped. Sending one again is safe."""
+    demo = _demo(request)
+    with connect(write=False) as db:
+        waiting = db.execute("SELECT number, app FROM jobs WHERE demo = ? AND status = 'waiting' ORDER BY number", (demo,)).fetchall()
+    for number, name in waiting:
+        sync.deliver(demo, number, name)
+    return _state(demo)
+
+
 @app.post("/api/diagnose")
 def diagnose(body: Problem, request: Request) -> dict:
     demo = _demo(request)

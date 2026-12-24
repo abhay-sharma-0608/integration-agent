@@ -26,6 +26,7 @@ export default function Home() {
       let s = await call<State | { started: false }>("/api/state");
       if (gone) return;
       if (!s.started) s = await call<State>("/api/start", {});
+      else if (s.orders.some((o) => Object.values(o.jobs).some((j) => j.status === "waiting"))) s = await call<State>("/api/resume", {});
       setState(s as State);
     })().catch((e) => !gone && setError(e.message));
     return () => {
