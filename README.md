@@ -2,6 +2,8 @@
 
 Keeps a shop, a stock app and an accounts app in sync. When one of them changes and starts refusing orders, the agent finds the cause and suggests a fix. Code tests the fix, a person approves it, and the failed orders are sent again without doing anything twice.
 
+**Live demo:** https://integration-agent.vercel.app
+
 The three apps, their customers and their orders are made up.
 
 ## What you can break
@@ -42,6 +44,10 @@ npm run dev
 Open http://localhost:3020. To use AI, copy `backend/.env.example` to `backend/.env` and add a free Groq key.
 
 Tests: `pytest` in `backend`. Set `TEST_TURSO=1` to run them through the online database's code.
+
+## Put it online
+
+The repository deploys to Vercel as it is. Add `GROQ_API_KEY`, `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` to the project. Each internet connection, visitor and day has a limit on AI requests, so the free plan lasts.
 
 ## Limits of this version
 
